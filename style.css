@@ -4,28 +4,20 @@
    (same palette, type and layout language as v1)
    ============================================================ */
 
-/* ---------- page transition veil ---------- */
-.veil{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none}
-.veil__panel{position:absolute;inset-inline:0;height:34%;background:var(--ink);will-change:transform}
-.veil__panel:nth-child(1){top:0}
-.veil__panel:nth-child(2){top:33.4%}
-.veil__panel:nth-child(3){top:66.8%;height:34%}
-.veil__core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:16px;color:#eee9df}
-.veil__mono{font:26px 'Playfair Display';border:1px solid var(--gold);width:52px;height:52px;display:grid;place-items:center;color:#eee9df}
-.veil__mono span{color:var(--gold)}
-.veil__bar{width:130px;height:1px;background:#3b3a34;overflow:hidden}
-.veil__bar i{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
-.veil__count{font-size:9px;letter-spacing:3px;color:#8f8c82}
-body.is-loading .veil{pointer-events:auto}
-.veil.is-prep .veil__panel{transform:translateY(-101%);transition:none}
-.veil.is-out .veil__panel{transform:translateY(-101%);transition:transform .66s cubic-bezier(.76,0,.24,1)}
-.veil.is-out .veil__panel:nth-child(2){transition-delay:.07s}
-.veil.is-out .veil__panel:nth-child(3){transition-delay:.14s}
-.veil.is-out .veil__core{opacity:0;transform:translateY(-10px);transition:.3s ease}
-.veil.is-in .veil__panel{transform:translateY(0);transition:transform .5s cubic-bezier(.76,0,.24,1)}
-.veil.is-in .veil__panel:nth-child(2){transition-delay:.05s}
-.veil.is-in .veil__panel:nth-child(3){transition-delay:.1s}
-.veil.is-done{display:none}
+/* ---------- page loader (circle) ---------- */
+.loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--paper);opacity:1;transition:opacity .45s ease;pointer-events:none}
+.loader__ring{
+  width:64px;height:64px;border-radius:50%;
+  border:3px solid rgba(27,27,24,.10);
+  border-top-color:var(--gold);
+  border-right-color:var(--gold);
+  animation:ringSpin .8s linear infinite;
+}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+body.is-loading .loader{pointer-events:auto}
+.loader.is-in{opacity:1}
+.loader.is-hidden{opacity:0;pointer-events:none}
+.loader.is-done{display:none}
 
 /* ---------- ticker + editorial band ---------- */
 .ticker{background:var(--ink);color:#eee9df;overflow:hidden;font-size:9px;letter-spacing:2.4px;text-transform:uppercase}
