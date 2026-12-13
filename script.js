@@ -37,48 +37,34 @@ const getProduct = id => products.find(p => p.id === Number(id)) || null;
 const productHref = p => "product.html?id=" + p.id;
 const qs = name => new URLSearchParams(location.search).get(name);
 
-/* ---------------- page transition ---------------- */
+/* ---------------- page loader ---------------- */
 (function () {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const veil = document.getElementById("veil");
-  const countEl = document.getElementById("veilCount");
-  const barEl = document.getElementById("veilBar");
+  const loader = document.getElementById("loader");
 
   function finish() {
     document.body.classList.remove("is-loading");
-    if (veil) { veil.classList.add("is-done"); setTimeout(() => { veil.style.display = "none"; }, 900); }
+    if (!loader) return;
+    loader.classList.add("is-hidden");
+    setTimeout(() => { loader.style.display = "none"; }, 600);
   }
 
   function open() {
-    if (!veil || reduce) return finish();
-    setTimeout(() => { if (document.body.classList.contains("is-loading")) finish(); }, 1600);
+    if (!loader || reduce) return finish();
+    setTimeout(() => { if (document.body.classList.contains("is-loading")) finish(); }, 1500);
     const visited = sessionStorage.getItem("ag-seen") === "1";
-    const dur = visited ? 280 : 700;
-    const t0 = performance.now();
-    (function tick(now) {
-      const p = Math.min(1, (now - t0) / dur);
-      if (countEl) countEl.textContent = String(Math.round(p * 100)).padStart(3, "0");
-      if (barEl) barEl.style.transform = "scaleX(" + p + ")";
-      if (p < 1) requestAnimationFrame(tick);
-      else {
-        veil.classList.add("is-out");
-        sessionStorage.setItem("ag-seen", "1");
-        setTimeout(finish, 760);
-      }
-    })(t0);
+    sessionStorage.setItem("ag-seen", "1");
+    setTimeout(finish, visited ? 260 : 620);
   }
 
   function leave(href) {
-    if (!veil || reduce) { location.href = href; return; }
-    veil.style.display = "grid";
-    veil.classList.remove("is-done", "is-out", "is-in");
-    veil.classList.add("is-prep");
-    void veil.offsetHeight;
-    veil.classList.remove("is-prep");
-    veil.classList.add("is-in");
-    if (countEl) countEl.textContent = "000";
+    if (!loader || reduce) { location.href = href; return; }
+    loader.style.display = "grid";
+    loader.classList.remove("is-hidden", "is-done");
+    void loader.offsetHeight;
+    loader.classList.add("is-in");
     document.body.classList.add("is-loading");
-    setTimeout(() => { location.href = href; }, 540);
+    setTimeout(() => { location.href = href; }, 320);
   }
 
   document.addEventListener("click", function (e) {
@@ -101,7 +87,7 @@ const qs = name => new URLSearchParams(location.search).get(name);
   addEventListener("pageshow", function (e) {
     if (e.persisted) {
       document.body.classList.remove("is-loading");
-      if (veil) { veil.style.display = "none"; veil.classList.add("is-done"); }
+      if (loader) { loader.style.display = "none"; loader.classList.add("is-done"); }
     }
   });
 
