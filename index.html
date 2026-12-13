@@ -1,1 +1,103 @@
-<!DOCTYPE html><html><head><title>Algorasy Group</title></head><body><h1>ALGORASY GROUP</h1><p>Preview collection.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171714">
+  <title>ALGORASY GROUP — Curated Finds</title>
+  <meta name="description" content="Discover a curated collection at ALGORASY GROUP. Explore products and order directly on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">A MORE CONSIDERED WAY TO SHOP <span>✦</span> DISCOVER THE COLLECTION</div>
+  <header class="header">
+    <a class="brand" href="#"><span class="brand-mark">A<span>.</span></span><span>ALGORASY <small>GROUP</small></span></a>
+    <nav class="nav">
+      <a href="#shop">Shop</a><a href="#story">Our story</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="#shop">Explore collection <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> THE ART OF CHOOSING WELL</p>
+        <h1>Everyday pieces.<br><em>Distinctive</em> living.</h1>
+        <p class="hero-text">A curated destination for finds worth keeping. Explore the collection, discover your favorites, and make them yours.</p>
+        <a class="button button-dark" href="#shop">Discover the collection <span>↗</span></a>
+        <div class="hero-note"><b>01</b><span>CURATED WITH INTENTION</span><i></i><span>MADE TO BE DISCOVERED</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-image"></div>
+        <div class="image-caption"><span>THE NEW EDIT</span><span>VOL. 01 — 2026</span></div>
+        <div class="floating-stamp">A<br><small>G</small></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <span>THOUGHTFULLY SELECTED</span><b>✳</b><span>PERSONAL SERVICE</span><b>✳</b><span>ORDER DIRECTLY</span><b>✳</b><span>A BETTER EVERYDAY</span>
+    </section>
+
+    <section class="shop section" id="shop">
+      <div class="section-head">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your <em>favorite.</em></h2></div>
+        <p class="section-intro">A selection of pieces chosen to bring something special to your everyday.</p>
+      </div>
+      <div class="shop-tools">
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="All">All pieces</button>
+          <button class="filter" data-category="Lifestyle">Lifestyle</button>
+          <button class="filter" data-category="Accessories">Accessories</button>
+          <button class="filter" data-category="Essentials">Essentials</button>
+        </div>
+        <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search the collection…" aria-label="Search products"></label>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="demo-note">Preview collection — replace these sample products, photos and prices with Algorasy Group’s actual catalog.</p>
+    </section>
+
+    <section class="manifesto" id="story">
+      <div class="manifesto-image"></div>
+      <div class="manifesto-copy">
+        <p class="eyebrow">A NOTE FROM ALGORASY</p>
+        <h2>Less noise.<br><em>More meaning.</em></h2>
+        <p>We believe the best finds do more than fill a space. They bring a little joy, a little character, and a lot of purpose to the everyday.</p>
+        <a href="#contact" class="text-link">Get to know us <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <p class="eyebrow">LET'S CONNECT</p>
+      <h2>Something caught<br><em>your eye?</em></h2>
+      <p>Questions about a product or ready to place an order? We’re one message away.</p>
+      <a class="button button-light" id="contactWhatsapp" href="#">Chat with us on WhatsApp <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand brand-footer" href="#"><span class="brand-mark">A<span>.</span></span><span>ALGORASY <small>GROUP</small></span></a>
+    <span>© 2026 ALGORASY GROUP. ALL RIGHTS RESERVED.</span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <img id="modalImage" alt="">
+      <div class="modal-info">
+        <p class="eyebrow" id="modalCategory"></p>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-price" id="modalPrice"></p>
+        <p id="modalDescription"></p>
+        <label class="quantity">Quantity <input type="number" id="quantity" min="1" value="1"></label>
+        <a class="button button-dark" id="modalOrder" href="#" target="_blank" rel="noopener">Order via WhatsApp ↗</a>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
